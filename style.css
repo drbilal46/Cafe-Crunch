@@ -1,0 +1,28 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#0f0f0f;color:#eee}
+a{text-decoration:none}
+nav{position:fixed;top:0;width:100%;background:rgba(0,0,0,.92);padding:16px 6%;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{font-family:'Playfair Display',serif;font-size:24px;color:#fff}
+.logo span{color:#d4a017}
+nav a{color:#ddd;margin-left:18px;font-size:14px}
+nav a.active{color:#d4a017}
+.call{background:#d4a017;color:#111!important;padding:9px 18px;border-radius:25px;font-weight:600}
+.hero{min-height:92vh;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 20px}
+.page-hero{padding:150px 20px 70px;text-align:center;background:#1a1a1a}
+.page-hero h1,.hero h1{font-family:'Playfair Display',serif;font-size:52px}
+.hero h1 span,.page-hero span{color:#d4a017}
+.hero p{margin:18px auto;max-width:620px;color:#ddd;font-weight:300}
+.btn{display:inline-block;background:#d4a017;color:#111;padding:14px 30px;border-radius:30px;font-weight:600;margin:6px}
+.btn.outline{background:transparent;color:#fff;border:1px solid #fff}
+section{padding:75px 6%}
+.title{text-align:center;margin-bottom:42px}
+.title small{color:#d4a017;letter-spacing:3px}
+.title h2{font-family:'Playfair Display',serif;font-size:38px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:#1a1a1a;border-radius:18px;overflow:hidden}
+.card img{width:100%;height:200px;object-fit:cover}
+.card div{padding:20px}
+.card p{color:#aaa;font-size:14px;margin:8px 0}
+.price{color:#d4a017;font-weight:600;font-size:18px}
+footer{background:#080808;padding:45px 6%;text-align:center;color:#999;line-height:2;margin-top:20px}
+@media(max-width:760px){.hero h1,.page-hero h1{font-size:38px}nav .links{display:none}}
