@@ -85,4 +85,34 @@ f.style.display=f.innerText.toLowerCase().includes(q)?'flex':'none';
 });
 }
 </script>
+<script>
+let starters=[
+["Combo Platter",1249,"Buffalo wings, chicken strips, mozzarella strips, fried mushrooms & dips."],
+["Hummus",849,"Served with homemade fresh pita bread."],
+["Finger Fish",1249,"Fried finger fish with tartar sauce."],
+["Honey Chilli Wings",810,"Chicken wings glazed with honey chilli sauce."],
+["Dynamite Chicken",849,"Golden chicken fingers in signature dynamite sauce."],
+["Super Nachos",709,"Crispy tortillas, chicken, olives, cheese, salsa & sour cream."],
+["Broshatta",849,"Bread topped with chicken, vegetables, black olives & cheese."],
+["Dynamite Prawns",1249,"Pan fried prawns dipped in sriracha sauce."],
+["Tempura Prawns",2039,"Batter fried prawns with tartar sauce."],
+["Crispy Chicken Nuggets",749,"Served with chilli garlic sauce."],
+["Garlic Bread",199,""],
+["Salt Roasted Fries",450,""],
+["Garlic Mayo Fries",469,""],
+["Dirty Fries",1249,"Crispy fries, creamy sauce & soft chicken bits."],
+["Special Soup",469,"Soup"],
+["Hot & Sour Soup",439,"Soup"],
+["Chicken Corn Soup",469,"Soup"],
+["Thai Clear Soup",399,"Soup"],
+["Ceaser Salad",879,"Salad"],
+["Greek Farmer Salad",799,"Salad"],
+["Pasta Salad",799,"Salad"]
+];
+document.querySelector('#starters .cards').innerHTML=starters.map(i=>
+`<div class="food"><h3>${i[0]}</h3><p>${i[2]}</p>
+<div class="row"><span class="price">Rs. ${i[1]}</span>
+<button class="add" onclick="addItem('${i[0]}',${i[1]})">+ Add</button></div></div>`
+).join('');
+</script>
 </body></html>
