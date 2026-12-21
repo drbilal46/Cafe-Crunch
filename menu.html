@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Menu | Cafe Crunch Peshawar</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu — Cafe Crunch</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body>
 
@@ -11,53 +12,77 @@
 <div class="links">
 <a href="index.html">Home</a>
 <a class="active" href="menu.html">Menu</a>
-<a href="bakery.html">Bake Shop</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
+<a href="drinks.html">Drinks</a>
+<a href="my-account.html">My Orders</a>
 <a class="call" href="tel:+92915701061">Reserve</a>
 </div>
 </nav>
 
-<div class="page-hero">
-<small style="color:#d4a017;letter-spacing:3px">TASTE THE BEST</small>
-<h1>Our <span>Menu</span></h1>
-<p style="color:#bbb;margin-top:12px">Continental, Chinese, Desi, Coffee & Drinks</p>
+<div class="hero" style="padding:70px 20px 55px">
+<small>OUR KITCHEN</small>
+<h1>The <span>Menu</span></h1>
+<p>Choose your favourites and add them to your order.</p>
 </div>
 
-<section>
-<div class="title"><small>SIGNATURE</small><h2>Steaks & Continental</h2></div>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800"><div><h3>Beef Steak</h3><p>Char-grilled, signature sauce, sides.</p><span class="price">Rs. 2,250</span></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800"><div><h3>Chicken Steak</h3><p>Grilled chicken steak, mushroom sauce.</p><span class="price">Rs. 1,850</span></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800"><div><h3>Alfredo Pasta</h3><p>Creamy white sauce, grilled chicken.</p><span class="price">Rs. 1,450</span></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"><div><h3>Combo Platter</h3><p>Sharing platter for family & friends.</p><span class="price">Rs. 2,999</span></div></div>
+<div class="tabs">
+<button class="tab active" onclick="showCat('starters',this)">Starters</button>
+<button class="tab" onclick="showCat('burgers',this)">Burgers & Sandwiches</button>
+<button class="tab" onclick="showCat('steaks',this)">Steaks & Continental</button>
+<button class="tab" onclick="showCat('chinese',this)">Chinese & Rice</button>
+<button class="tab" onclick="showCat('pasta',this)">Pasta, Pizza & Mexican</button>
+<button class="tab" onclick="showCat('desi',this)">Desi, BBQ & Desserts</button>
 </div>
+
+<section style="padding-top:35px">
+<input class="search" placeholder="Search your favourite dish..." onkeyup="searchFood(this.value)">
+
+<div class="cat" id="starters"><div class="cards"></div></div>
+<div class="cat" id="burgers" style="display:none"><div class="cards"></div></div>
+<div class="cat" id="steaks" style="display:none"><div class="cards"></div></div>
+<div class="cat" id="chinese" style="display:none"><div class="cards"></div></div>
+<div class="cat" id="pasta" style="display:none"><div class="cards"></div></div>
+<div class="cat" id="desi" style="display:none"><div class="cards"></div></div>
 </section>
 
-<section style="background:#141414">
-<div class="title"><small>CHINESE & DESI</small><h2>Main Course</h2></div>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800"><div><h3>Chicken Chow Mein</h3><p>Noodles, chicken, fresh vegetables.</p><span class="price">Rs. 950</span></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800"><div><h3>Chicken Handi</h3><p>Desi style creamy handi.</p><span class="price">Rs. 1,650</span></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800"><div><h3>Chicken Karahi</h3><p>Traditional karahi, serves 2-3.</p><span class="price">Rs. 1,950</span></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800"><div><h3>Fried Rice</h3><p>Chicken fried rice, Chinese style.</p><span class="price">Rs. 850</span></div></div>
-</div>
-</section>
+<div class="cartbar" id="cartbar" onclick="openCart()"></div>
 
-<section>
-<div class="title"><small>DRINKS</small><h2>Coffee & Mocktails</h2></div>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800"><div><h3>Cold Coffee</h3><p>Blended, chilled, cafe style.</p><span class="price">Rs. 650</span></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800"><div><h3>Cappuccino</h3><p>Hot coffee, fresh brewed.</p><span class="price">Rs. 450</span></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=800"><div><h3>Mint Margarita</h3><p>Fresh mint, lemon, soda.</p><span class="price">Rs. 450</span></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800"><div><h3>Signature Slush</h3><p>Blended mocktail slush.</p><span class="price">Rs. 550</span></div></div>
+<div class="drawer" id="drawer">
+<div class="drawer-box">
+<h2>Your Order</h2>
+<div id="cartItems"></div>
+<input id="cname" placeholder="Your name">
+<input id="cphone" placeholder="Mobile number">
+<select id="ctype">
+<option>Delivery</option>
+<option>Pickup</option>
+<option>Dine-In</option>
+</select>
+<input id="caddress" placeholder="Address (for delivery)">
+<button class="order-btn" onclick="placeOrder()">Place Order on WhatsApp</button>
+<button class="order-btn" style="background:#111;color:#c9a24b" onclick="closeCart()">Continue Exploring</button>
+</div>
 </div>
 
-<div style="text-align:center;margin-top:45px">
-<p style="color:#aaa;margin-bottom:15px">Prices are demo. Final prices will be updated from original menu.</p>
-<a class="btn" href="tel:+92915701061">Call to Order: 091-5701061</a>
-</div>
-</section>
+<footer>
+<div class="logo">CAFE <span>CRUNCH</span></div>
+<p>House # 45-D, Old Jamrud Road, University Town, Peshawar<br>
+091-5701061 · WhatsApp 0321-9888772</p>
+</footer>
 
-<footer><div class="logo">CAFE <span>CRUNCH</span></div><p>45 Old Jamrud Road, University Town, Peshawar<br>091-5701061 | 11 AM - 11 PM Daily</p></footer>
+<script src="order.js"></script>
+<script>
+function showCat(id,btn){
+document.querySelectorAll('.cat').forEach(c=>c.style.display='none');
+document.getElementById(id).style.display='block';
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+btn.classList.add('active');
+}
+function searchFood(q){
+q=q.toLowerCase();
+document.querySelectorAll('.cat').forEach(c=>c.style.display='block');
+document.querySelectorAll('.food').forEach(f=>{
+f.style.display=f.innerText.toLowerCase().includes(q)?'flex':'none';
+});
+}
+</script>
 </body></html>
