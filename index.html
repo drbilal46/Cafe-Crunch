@@ -1,1 +1,835 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b30">
+<meta name="description" content="Cafe Crunch & Bake Shop, Peshawar. Explore our food menu and contact us.">
+<title>Cafe Crunch & Bake Shop | Peshawar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --green:#173b30;
+ --green2:#214c3d;
+ --cream:#f7f4eb;
+ --white:#fffefa;
+ --gold:#bd9a55;
+ --ink:#202b25;
+ --muted:#727970;
+ --line:#e8e4d9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+
+header{
+ height:76px;background:rgba(23,59,48,.98);
+ position:sticky;top:0;z-index:100;
+ box-shadow:0 3px 18px #10251d22
+}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:"Playfair Display",serif;color:white;font-size:25px;font-weight:800}
+.logo span{color:#d5b675}
+.nav-links{display:flex;align-items:center;gap:30px;color:#f8f5eb;font-size:14px;font-weight:600}
+.nav-links a:hover{color:#d8ba7d}
+.nav-cta{background:var(--gold);color:#172d23!important;padding:10px 18px;border-radius:4px}
+.menu-toggle{display:none;border:0;background:none;color:white;font-size:27px;cursor:pointer}
+
+.hero{background:var(--green);color:white;overflow:hidden}
+.hero-inner{
+ min-height:540px;display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:55px;padding:55px 0
+}
+.eyebrow{color:#d8bb7e;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.hero h1{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(42px,5.3vw,68px);line-height:1.12;margin:18px 0
+}
+.hero h1 span{color:#d8bb7e}
+.hero-copy{max-width:500px;color:#e1e9e1;font-size:16px;line-height:1.9}
+.hero-actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;border-radius:4px;font-weight:700;font-size:14px;transition:.2s}
+.btn-gold{background:var(--gold);color:#172d23}
+.btn-outline{border:1px solid #ffffff80;color:white}
+.btn:hover{transform:translateY(-2px)}
+.hero-photo{height:420px;border-radius:7px;overflow:hidden}
+.hero-photo img{height:100%;width:100%;object-fit:cover}
+
+.section{padding:76px 0}
+.kicker{color:#9a7b3d;text-transform:uppercase;letter-spacing:2.5px;font-size:11px;font-weight:800}
+.section-head{text-align:center;margin:0 auto 35px;max-width:650px}
+.section-head h2,.about-copy h2,.contact-copy h2{
+ font-family:"Playfair Display",serif;color:var(--green);
+ font-size:clamp(32px,4vw,44px);line-height:1.2;margin:9px 0 12px
+}
+.section-head p{color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.about-image{height:390px;border-radius:6px;overflow:hidden}
+.about-image img{height:100%;width:100%;object-fit:cover}
+.about-copy p{color:#626b63;font-size:15px;margin:15px 0;line-height:1.9}
+.about-note{border-left:3px solid var(--gold);padding:10px 0 10px 17px;margin-top:20px;color:var(--green);font-weight:600}
+
+.menu-section{background:var(--white)}
+.menu-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.menu-title h2{font-family:"Playfair Display",serif;font-size:clamp(32px,4vw,43px);color:var(--green);margin-top:5px}
+.search-wrap{width:min(340px,100%);position:relative}
+.search-wrap input{
+ width:100%;height:45px;border:1px solid #ddd8ca;border-radius:4px;
+ background:white;padding:0 16px 0 43px;outline:none;font-size:13px
+}
+.search-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #bd9a5520}
+.search-icon{position:absolute;left:15px;top:8px;color:#777;font-size:20px}
+.category-nav{display:flex;gap:8px;overflow-x:auto;padding:3px 0 12px;margin-bottom:22px;scrollbar-width:thin}
+.category-nav a{
+ white-space:nowrap;border:1px solid #ded9cc;padding:7px 12px;
+ border-radius:3px;font-size:11px;font-weight:700;color:#526157;transition:.2s
+}
+.category-nav a:hover,.category-nav a.active{background:var(--green);border-color:var(--green);color:white}
+.menu-category{margin:0 0 27px;scroll-margin-top:95px}
+.category-heading{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.category-heading h3{font-family:"Playfair Display",serif;font-size:24px;color:var(--green);white-space:nowrap}
+.category-heading span{height:1px;background:#e5dfd1;flex:1}
+.food-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.food-card{
+ display:grid;grid-template-columns:112px 1fr;min-height:116px;
+ background:white;border:1px solid #eee9df;border-radius:5px;overflow:hidden;transition:.2s
+}
+.food-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #233c2c12}
+.food-card img{height:100%;min-height:116px;width:100%;object-fit:cover}
+.food-info{padding:11px 12px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.food-info h4{font-size:13px;line-height:1.35;color:#263b30;margin-bottom:4px}
+.food-info p{font-size:10.5px;color:#777f76;line-height:1.45}
+.food-price{color:#9b7939;font-size:13px;font-weight:800;margin-top:7px}
+.no-results{display:none;text-align:center;padding:35px;color:#777}
+
+.contact-section{background:var(--green);color:white}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}
+.contact-copy h2{color:white}
+.contact-copy>p{color:#d8e0d8;margin:12px 0 24px;font-size:14px}
+.contact-details{display:grid;gap:16px}
+.contact-item{display:flex;gap:13px;align-items:flex-start}
+.contact-icon{
+ width:37px;height:37px;display:grid;place-items:center;
+ background:#ffffff13;border:1px solid #ffffff25;border-radius:4px;
+ color:#d8bb7e;flex-shrink:0
+}
+.contact-item strong{display:block;font-size:13px;color:white}
+.contact-item span,.contact-item a{font-size:13px;color:#d7e0d8}
+.socials{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.socials a{padding:10px 15px;border:1px solid #ffffff55;border-radius:3px;font-size:12px;font-weight:700}
+.socials a:hover{background:var(--gold);color:var(--green);border-color:var(--gold)}
+
+.enquiry-box{
+ background:#fffefa;color:var(--ink);padding:27px;border-radius:6px;
+ box-shadow:0 10px 35px #071e1525
+}
+.enquiry-box h3{font-family:"Playfair Display",serif;font-size:27px;color:var(--green);margin-bottom:5px}
+.enquiry-box>p{font-size:12px;color:#727970;margin-bottom:18px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;font-weight:700;color:#34483b;margin-bottom:6px}
+.form-group input,.form-group textarea{
+ width:100%;border:1px solid #ddd8ca;background:white;border-radius:4px;
+ padding:12px;font-size:13px;outline:none;color:var(--ink)
+}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #bd9a5520}
+.form-group textarea{min-height:105px;resize:vertical}
+.send-btn{
+ width:100%;border:0;background:var(--green);color:white;
+ padding:14px;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer;
+ transition:.2s
+}
+.send-btn:hover{background:var(--green2)}
+.form-note{font-size:11px;color:#777;margin-top:11px;line-height:1.5}
+.form-error{display:none;color:#b13c30;font-size:12px;margin-bottom:10px}
+
+/* Location preview: no blocked Google Maps iframe */
+.map-box{
+ height:300px;
+ border:0;
+ border-radius:5px;
+ overflow:hidden;
+ background:#e6e5d9;
+ margin-top:25px;
+ position:relative;
+ isolation:isolate;
+}
+.map-preview{
+ display:block;
+ width:100%;
+ height:100%;
+ position:relative;
+ overflow:hidden;
+ background-color:#e7e7d9;
+ background-image:
+  linear-gradient(28deg,transparent 47%,#fff 48%,#fff 51%,transparent 52%),
+  linear-gradient(112deg,transparent 43%,#fff 44%,#fff 47%,transparent 48%),
+  linear-gradient(165deg,transparent 57%,#d1d7c8 58%,#d1d7c8 61%,transparent 62%),
+  linear-gradient(75deg,transparent 35%,#d4d9ca 36%,#d4d9ca 39%,transparent 40%),
+  repeating-linear-gradient(0deg,transparent 0 48px,#d5d9cb 49px 51px,transparent 52px 85px),
+  repeating-linear-gradient(90deg,transparent 0 65px,#d5d9cb 66px 68px,transparent 69px 110px);
+ transition:filter .2s;
+}
+.map-preview:hover{filter:brightness(.96)}
+.map-road{
+ position:absolute;
+ height:13px;
+ background:#fff;
+ border:1px solid #d5d6cc;
+ border-left:0;
+ border-right:0;
+ width:120%;
+ left:-10%;
+ top:48%;
+ transform:rotate(-13deg);
+ box-shadow:0 0 0 4px #e0e1d5;
+}
+.map-road.road-two{
+ width:100%;
+ top:22%;
+ left:0;
+ transform:rotate(27deg);
+ height:9px;
+ opacity:.9;
+}
+.map-road.road-three{
+ width:100%;
+ top:78%;
+ left:0;
+ transform:rotate(8deg);
+ height:8px;
+ opacity:.8;
+}
+.map-place{
+ position:absolute;
+ left:50%;
+ top:48%;
+ transform:translate(-50%,-50%);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:8px;
+ z-index:2;
+}
+.map-pin{
+ width:43px;
+ height:43px;
+ border-radius:50% 50% 50% 0;
+ transform:rotate(-45deg);
+ background:var(--green);
+ border:4px solid #fff;
+ box-shadow:0 4px 12px #0003;
+ display:grid;
+ place-items:center;
+}
+.map-pin span{
+ transform:rotate(45deg);
+ color:#e4c47f;
+ font-size:19px;
+}
+.map-label{
+ background:#fff;
+ color:var(--green);
+ padding:7px 13px;
+ border-radius:3px;
+ box-shadow:0 3px 12px #0002;
+ font-size:12px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.map-caption{
+ position:absolute;
+ left:14px;
+ bottom:13px;
+ z-index:3;
+ background:#fffefa;
+ color:#35473a;
+ padding:8px 12px;
+ border-radius:3px;
+ font-size:11px;
+ font-weight:700;
+ box-shadow:0 2px 10px #0002;
+}
+.map-directions{
+ position:absolute;
+ right:13px;
+ bottom:13px;
+ z-index:3;
+ padding:10px 15px;
+ background:var(--green);
+ color:#fff;
+ border:1px solid #ffffff50;
+ border-radius:3px;
+ font-size:12px;
+ font-weight:700;
+ box-shadow:0 3px 12px #0002;
+ transition:.2s;
+}
+.map-directions:hover{background:var(--gold);color:var(--green)}
+
+footer{background:#102b22;color:#cbd4cc;padding:23px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer-brand{font-family:"Playfair Display",serif;font-size:19px;color:white}
+.footer-brand span{color:#d5b675}
+.footer-inner p,.footer-links a{font-size:11px;color:#b9c5bb}
+.footer-links{display:flex;gap:17px}
+.back-top{
+ position:fixed;right:18px;bottom:18px;width:40px;height:40px;
+ border:0;border-radius:4px;background:var(--gold);color:var(--green);
+ font-size:20px;cursor:pointer;display:none;z-index:80
+}
+
+@media(max-width:900px){
+ .food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-inner{gap:30px}.hero-photo{height:350px}
+ .about-grid,.contact-grid{gap:30px}
+}
+@media(max-width:650px){
+ header{height:66px}.logo{font-size:22px}.menu-toggle{display:block}
+ .nav-links{
+  display:none;position:absolute;top:66px;left:0;right:0;
+  background:var(--green);padding:15px 5% 20px;
+  flex-direction:column;align-items:stretch;gap:0;
+  box-shadow:0 10px 18px #0002
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{padding:12px 4px;border-bottom:1px solid #ffffff18}
+ .nav-cta{text-align:center;margin-top:10px}
+ .hero-inner{grid-template-columns:1fr;padding:38px 0;gap:25px}
+ .hero h1{font-size:46px}.hero-photo{height:250px;grid-row:1}
+ .hero-copy{font-size:14px}.section{padding:55px 0}
+ .about-grid,.contact-grid{grid-template-columns:1fr;gap:25px}
+ .about-image{height:270px}
+ .menu-top{align-items:stretch;flex-direction:column;gap:13px}
+ .search-wrap{width:100%}
+ .category-heading h3{font-size:21px}
+ .food-grid{grid-template-columns:1fr;gap:10px}
+ .food-card{grid-template-columns:105px 1fr;min-height:105px}
+ .food-card img{min-height:105px}
+ .food-info{padding:9px 11px}
+ .food-info h4{font-size:13px}.food-info p{font-size:10px}
+ .menu-category{margin-bottom:23px}
+ .category-nav{margin-bottom:16px}
+ .enquiry-box{padding:21px}
+ .map-box{height:250px}
+ .map-caption{max-width:55%;font-size:10px}
+ .map-directions{font-size:11px;padding:9px 11px}
+ .footer-inner{justify-content:center;text-align:center;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">Cafe <span>Crunch</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#menu">Our Menu</a>
+   <a href="#contact">Contact</a>
+   <a href="#menu" class="nav-cta">Explore Menu</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-inner">
+  <div>
+   <div class="eyebrow">Cafe Crunch & Bake Shop · Peshawar</div>
+   <h1>Good Food.<br><span>Great Moments.</span></h1>
+   <p class="hero-copy">Discover a menu full of flavour, from delicious starters and satisfying meals to refreshing drinks and tempting desserts.</p>
+   <div class="hero-actions">
+    <a class="btn btn-gold" href="#menu">Explore Our Menu</a>
+    <a class="btn btn-outline" href="#contact">Contact Us</a>
+   </div>
+  </div>
+  <div class="hero-photo">
+   <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1100&q=85"
+   alt="Restaurant dining atmosphere"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=85'">
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container about-grid">
+  <div class="about-image">
+   <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85" alt="Restaurant interior">
+  </div>
+  <div class="about-copy">
+   <span class="kicker">A Place to Enjoy</span>
+   <h2>Welcome to Cafe Crunch</h2>
+   <p>Cafe Crunch & Bake Shop brings together a variety of food and drinks for different tastes. Explore a menu featuring appetizers, burgers, traditional favourites, pasta, Chinese dishes, desserts and refreshing beverages.</p>
+   <p>Whether you are planning a meal or simply looking for something refreshing, discover the menu and get in touch with the restaurant for details.</p>
+   <div class="about-note">Good choices. Delicious moments. A welcoming experience.</div>
+  </div>
+ </div>
+</section>
+
+<section class="section menu-section" id="menu">
+ <div class="container">
+  <div class="menu-top">
+   <div class="menu-title">
+    <span class="kicker">Explore the Flavours</span>
+    <h2>Our Menu</h2>
+   </div>
+   <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="menuSearch" type="search" placeholder="Search food, drinks or categories..." aria-label="Search menu">
+   </div>
+  </div>
+  <nav class="category-nav" id="categoryNav" aria-label="Menu categories"></nav>
+  <div id="menuContainer"></div>
+  <div class="no-results" id="noResults">No menu items found. Try another search.</div>
+ </div>
+</section>
+
+<section class="section contact-section" id="contact">
+ <div class="container contact-grid">
+  <div class="contact-copy">
+   <span class="kicker">Visit or Get in Touch</span>
+   <h2>We'd Love to Hear From You</h2>
+   <p>For current availability, prices and other details, please contact Cafe Crunch directly.</p>
+
+   <div class="contact-details">
+    <div class="contact-item">
+     <div class="contact-icon">⌖</div>
+     <div><strong>Location</strong><span>45 Old Jamrod Road, University Town, Peshawar, Pakistan</span></div>
+    </div>
+    <div class="contact-item">
+     <div class="contact-icon">☎</div>
+     <div><strong>Phone</strong><a href="tel:+92915701061">+92 91 5701061</a></div>
+    </div>
+    <div class="contact-item">
+     <div class="contact-icon">◷</div>
+     <div><strong>Publicly Listed Hours</strong><span>Daily · 11:00 AM – 11:00 PM</span></div>
+    </div>
+   </div>
+
+   <div class="socials">
+    <a href="https://www.instagram.com/cafecrunchpk/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://www.facebook.com/share/1HkHF4fgTU/" target="_blank" rel="noopener">Facebook ↗</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=45+Old+Jamrod+Road+University+Town+Peshawar" target="_blank" rel="noopener">Directions ↗</a>
+   </div>
+
+   <div class="map-box">
+    <a class="map-preview"
+       href="https://www.google.com/maps/search/?api=1&query=45+Old+Jamrod+Road+University+Town+Peshawar"
+       target="_blank" rel="noopener"
+       aria-label="Open Cafe Crunch location in Google Maps">
+      <div class="map-road"></div>
+      <div class="map-road road-two"></div>
+      <div class="map-road road-three"></div>
+      <div class="map-place">
+       <div class="map-pin"><span>⌖</span></div>
+       <div class="map-label">Cafe Crunch · Peshawar</div>
+      </div>
+      <div class="map-caption">University Town · Peshawar</div>
+      <span class="map-directions">Get Directions ↗</span>
+    </a>
+   </div>
+  </div>
+
+  <div class="enquiry-box">
+   <h3>Send an Enquiry</h3>
+   <p>Fill in your details. Your message will open in WhatsApp.</p>
+
+   <form id="enquiryForm">
+    <div class="form-group">
+     <label for="customerName">Your Name *</label>
+     <input id="customerName" name="name" type="text" placeholder="Enter your name" maxlength="70" required>
+    </div>
+
+    <div class="form-group">
+     <label for="customerPhone">Your Phone Number *</label>
+     <input id="customerPhone" name="phone" type="tel" placeholder="Enter your phone number" maxlength="20" required>
+    </div>
+
+    <div class="form-group">
+     <label for="customerMessage">Your Message *</label>
+     <textarea id="customerMessage" name="message" placeholder="Write your enquiry here..." maxlength="1000" required></textarea>
+    </div>
+
+    <p class="form-error" id="formError" role="alert"></p>
+    <button class="send-btn" type="submit">Send an Enquiry on WhatsApp ↗</button>
+    <p class="form-note">WhatsApp will open with your message ready to send. You must press Send in WhatsApp to deliver it.</p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <a href="#home" class="footer-brand">Cafe <span>Crunch</span></a>
+  <p>© <span id="year"></span> Cafe Crunch. Website demo created for presentation.</p>
+  <div class="footer-links">
+   <a href="#home">Home</a><a href="#menu">Menu</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+/* Replace with the restaurant's real WhatsApp number.
+   Pakistan format: 923001234567 (digits only). */
+const CAFE_WHATSAPP_NUMBER = "923XXXXXXXXX";
+
+const imageBank={
+ appetizer:"https://images.unsplash.com/photo-1541014741259-de529411b96a?auto=format&fit=crop&w=500&q=80",
+ soup:"https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=500&q=80",
+ sandwich:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=80",
+ burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80",
+ mains:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80",
+ chinese:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=500&q=80",
+ rice:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=500&q=80",
+ mexican:"https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=500&q=80",
+ traditional:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=80",
+ bbq:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80",
+ pasta:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=500&q=80",
+ salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80",
+ dessert:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80",
+ coffee:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80",
+ drinks:"https://images.unsplash.com/photo-1513558161293-cdad8e9f7e2d?auto=format&fit=crop&w=500&q=80",
+ shake:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80",
+ smoothie:"https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=500&q=80",
+ lemonade:"https://images.unsplash.com/photo-1513558161293-cdad8e9f7e2d?auto=format&fit=crop&w=500&q=80",
+ tea:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=500&q=80",
+ beverage:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=500&q=80"
+};
+
+/* Menu prices are indicative third-party listing prices.
+   Confirm all items and prices with the restaurant before launch. */
+const menuData=[
+{category:"Appetizers",key:"appetizer",items:[
+["Combo Platter","Wings, chicken strips, mozzarella, mushrooms and dips.",1349],
+["Hummus","Homemade hummus served with fresh pita bread.",999],
+["Finger Fish","Fried finger fish served with tartar sauce.",1349],
+["Honey Chilli Wings","Marinated wings glazed with honey chilli sauce.",999],
+["Dynamite Chicken","Golden fried chicken fingers in dynamite sauce.",999],
+["Super Nachos","Crispy tortillas with chicken, olives, cheese and dips.",999],
+["Crispy Chicken Sticks","Crunchy fried chicken tenders with mustard sauce.",999],
+["Garlic Bread","Garlic bread with olive oil, parsley and butter.",249],
+["Salt Roasted Fries","Crispy golden fries seasoned with salt.",499],
+["Garlic Mayo Fries","Crispy fries with creamy garlic mayo.",549],
+["Dirty Fries","Fries topped with creamy sauce and chicken pieces.",1299],
+["Mozzarella Sticks","Crispy crumb-fried mozzarella with chilli garlic dip.",999],
+["Buffalo Wings","Seven wings tossed in spicy buffalo sauce.",999]
+]},
+{category:"Soups",key:"soup",items:[
+["Special Soup","Chicken and prawns soup.",499],
+["Hot & Sour Soup","Classic hot and sour soup.",489],
+["Chicken Corn Soup","Chicken soup with a silky, comforting texture.",449],
+["Thai Clear Soup","Light Thai-style vegetable broth.",399],
+["Cream of Chicken Mushroom Soup","Creamy soup with chicken, mushrooms and herbs.",499]
+]},
+{category:"Sandwiches",key:"sandwich",items:[
+["Grilled Chicken Panini","Chicken, cheese, cucumber, tomatoes and lettuce.",1049],
+["Crunch Panini","Pan-fried chicken, jalapeno, cheese and tomatoes.",1049],
+["Club Sandwich","Grilled chicken, eggs, tomatoes and cheese.",1349],
+["Grilled Chicken Sandwich","Grilled chicken breast topped with cheese.",999]
+]},
+{category:"Burgers",key:"burger",items:[
+["Suicide Whopper Burger","Chicken fillet with tomato, onion, lettuce and cheese.",1099],
+["Big Mouth Burger","Grilled double patty with cheese and fresh vegetables.",1099],
+["Kentucky Burger","Smoky BBQ chicken with crispy fried onions.",1099],
+["Loaded Smash Burger","Double beef, cheddar and crispy potato topping.",1199],
+["Crazy Crunch Burger","Juicy chicken patty with tangy sauce and fresh lettuce.",949],
+["Crispy Jalapeno Burger","Crumb-fried chicken topped with jalapeno.",1049]
+]},
+{category:"Mains",key:"mains",items:[
+["Swiss Polo Chicken","Chicken fillet stuffed with cheese and spinach.",1999],
+["Chicken Maskava","Chicken fillet with jalapeno, mushroom, cheese and garlic rice.",1899],
+["Parmesan Chicken","Grilled chicken with fettuccine pasta and tomatoes.",1899],
+["Chicken Cheese Volvo","Crumb-fried chicken with cheese and spinach sauce.",1899],
+["Stuffed Chicken","Chicken fillet stuffed with cheese and spinach.",1999],
+["Supreme Chicken","Crumb-fried chicken with supreme sauce and vegetables.",1899],
+["Peri Peri Chicken","Chicken topped with peri peri sauce, vegetables and fries.",1899]
+]},
+{category:"Thai Chinese",key:"chinese",items:[
+["Chicken Chow Mein","Stir-fried noodles with chicken and vegetables.",999],
+["Thai Chicken Chilli Noodles","Spicy noodles with chicken and Thai seasonings.",1049],
+["Special Chow Mein","Stir-fried noodles with vegetables and mixed flavours.",1249],
+["Veggies Chow Mein","Noodles stir-fried with colourful vegetables.",899],
+["Chicken Chilli Dry with Egg Fried Rice","Spicy chicken stir-fry served with egg fried rice.",1649],
+["Chicken Manchurian","Chicken in tangy Manchurian sauce with rice.",1569],
+["Thai Chicken Cashew Nut","Chicken in chef's special sauce with cashews and rice.",1749],
+["Thai Hot Basil with Chicken","Stir-fried chicken with basil, chilli and vegetables.",1699],
+["Red Dragon Chicken","Fried chicken in spicy red sauce with egg rice.",1569],
+["Mongolian Chicken","Tender chicken cooked in special Mongolian sauce.",1559],
+["Sweet and Sour Chicken","Crispy chicken in sweet and tangy sauce.",1549]
+]},
+{category:"Rice",key:"rice",items:[
+["Special Fried Rice","Rice stir-fried with vegetables, eggs and seasonings.",1099],
+["Egg Fried Rice","Stir-fried rice with eggs and vegetables.",949],
+["Chicken Fried Rice","Rice stir-fried with chicken and vegetables.",999],
+["Steamed Fried Rice","Lightly seasoned steamed rice.",599]
+]},
+{category:"Mexican",key:"mexican",items:[
+["Fajita De Polo","Chicken strips with peppers, Mexican rice and sauces.",2099],
+["Fajita De Manzo","Beef strips with peppers, Mexican rice and sauces.",2249]
+]},
+{category:"Traditional Flavours",key:"traditional",items:[
+["Chicken Boneless Handi","Chicken cubes cooked in traditional spicy sauce.",1549],
+["Mutton Handi","Mutton cooked with traditional spices, chilli and ginger.",2279],
+["Achari Handi","Chicken cooked with achari and Pakistani spices.",1549],
+["White Handi","Chicken cubes cooked in white sauce.",1549],
+["Chicken Ginger Handi","Boneless chicken with ginger and traditional spices.",1549],
+["Chicken Seekh Kabab Karahi","Chicken seekh kebab cooked with tomatoes and green chillies.",1499],
+["Chicken Karahi","Chicken with bone cooked in traditional spices.",1549],
+["Green Lemon Handi","Boneless chicken cubes cooked in green sauce.",1549],
+["Mixed Vegetables","Fresh mixed vegetables.",939]
+]},
+{category:"Bar BQ",key:"bbq",items:[
+["Special Naurangi Platter","Assorted BBQ with malai boti, tikka, kebabs, wings and pulao.",3499],
+["Chicken Malai Boti","Boneless chicken marinated in creamy spices.",1549],
+["Chicken Boti","Chicken pieces marinated in special spices.",1449],
+["Chicken Seekh Kebab","Four chicken kebabs with salad and mint sauce.",1299],
+["Beef Seekh Kebab","Four beef kebabs with salad and mint sauce.",1349],
+["Cheese Boti","Boneless chicken with creamy sauce and cheese.",1619],
+["Angara Chicken","Whole chicken with a special sauce.",2099],
+["Fish Tikka","Fish cubes marinated in traditional spices.",1549]
+]},
+{category:"Pasta",key:"pasta",items:[
+["Fettuccine Alfredo Pasta","Chicken strips with fettuccine and creamy cheese sauce.",1389],
+["Crunch Signature Pasta","Cafe Crunch signature pasta.",1389],
+["Penne Pasta with Mushroom","Chicken penne pasta with creamy sauce.",1379],
+["Sugo Alla Arrabiata Pasta","Chicken in garlic butter and tomato sauce.",1379],
+["Julian Rigatoni Pasta","Rigatoni with chicken and spicy spinach cream sauce.",1379],
+["Parmesan Pasta","Fettuccine topped with Parmesan chicken.",1389]
+]},
+{category:"Salads",key:"salad",items:[
+["Caesar Salad","Romaine lettuce, creamy dressing, croutons and cheese.",999],
+["Greek Farmer Salad","Tomatoes, cucumber, olives, feta and herbs.",899]
+]},
+{category:"Desserts",key:"dessert",items:[
+["Molten Lava Cake with Ice Cream","Warm chocolate cake with a gooey centre and ice cream.",699],
+["New York Style Cheesecake Slice","Creamy cheesecake with fruit glaze.",799],
+["Chocolate Ice Cream","Creamy chocolate ice cream.",249],
+["Vanilla Ice Cream","Classic creamy vanilla ice cream.",249],
+["Strawberry Ice Cream","Creamy strawberry ice cream.",249]
+]},
+{category:"Cold Coffee",key:"coffee",items:[
+["Affogato Cold Coffee","Vanilla ice cream, milk, espresso and ice.",499],
+["Frozen Cappuccino","Chilled coffee blended with ice and creamy froth.",499],
+["Iced Latte","Espresso with milk and cream.",499],
+["Iced Mocha","Espresso, milk, cream and chocolate syrup.",499]
+]},
+{category:"Signature Drinks",key:"drinks",items:[
+["Chocolate Java Break Shake","Chocolate, ice cream, espresso and hazelnut.",499],
+["Frozen Frappe Passion","Vanilla ice cream, espresso and hazelnut.",499],
+["Banana Break Shake","Banana, vanilla ice cream, honey and yogurt.",499]
+]},
+{category:"Slush Mocktails",key:"lemonade",items:[
+["Peach Mocktail","Peach puree blended with ice.",539],
+["Passion Fruit Mocktail","Passion fruit puree blended with ice.",539],
+["Green Apple Mocktail","Green apple puree blended with ice.",539],
+["Strawberry Mocktail","Strawberry puree blended with ice.",539],
+["Kiwi Mocktail","Kiwi puree blended with ice.",539]
+]},
+{category:"Blended Mocktails",key:"drinks",items:[
+["Pina Colada","Vanilla ice cream, coconut, pineapple juice and ice.",549],
+["Blue Colada","Vanilla ice cream, coconut and pineapple juice.",549],
+["Strawberry Colada","Strawberry ice cream, coconut and pineapple juice.",549],
+["Electric Margarita","Soft drink, lemon juice, blue syrup and ice.",479],
+["Mint Margarita","Fresh mint, soft drink, lemon juice and ice.",479],
+["Peach Margarita","Peach syrup, lime, sugar and Sprite.",479],
+["Peach Velvet","Peach and orange juice blended with ice.",479]
+]},
+{category:"Shakes",key:"shake",items:[
+["Vanilla Ice Cream Shake","Vanilla ice cream blended with milk.",509],
+["Chocolate Ice Cream Shake","Chocolate ice cream shake topped with cream.",509],
+["Strawberry Ice Cream Shake","Strawberry ice cream blended with milk.",509],
+["Nutella Chocolate Shake","Chocolate and hazelnut flavoured creamy shake.",509],
+["Oreo Shake","Cookies and ice cream shake with chocolate drizzle.",549]
+]},
+{category:"Smoothies",key:"smoothie",items:[
+["Strawberry Smoothie","Strawberry puree, yogurt and ice.",519],
+["Strawberry Banana Smoothie","Strawberry, milk, banana and yogurt.",519]
+]},
+{category:"Lemonades",key:"lemonade",items:[
+["Strawberry Lemonade","Strawberry syrup, lemon juice and ice.",539],
+["Peach Lemonade","Peach syrup, lemon juice and ice.",539],
+["Kiwi Lemonade","Kiwi syrup, lemon juice and ice.",539],
+["Passion Fruit Lemonade","Passion fruit syrup, lemon juice and ice.",539]
+]},
+{category:"Iced Tea and Juices",key:"tea",items:[
+["Peach Iced Tea","Brewed tea with peach flavour, served chilled.",429],
+["Lemon Iced Tea","Brewed tea with lemon juice and ice.",429],
+["Seasonal Fresh Juices","Fresh seasonal fruit juices.",429]
+]},
+{category:"Beverages",key:"beverage",items:[
+["Fresh Lime","Refreshing lime drink served chilled.",220],
+["Barbican Malt Beverage","Chilled malt beverage.",499],
+["Malt Beverage","Refreshing malt beverage.",220]
+]}
+];
+
+const menuContainer=document.getElementById("menuContainer");
+const categoryNav=document.getElementById("categoryNav");
+const searchInput=document.getElementById("menuSearch");
+const noResults=document.getElementById("noResults");
+
+function createMenu(search=""){
+ const query=search.trim().toLowerCase();
+ menuContainer.innerHTML="";
+ categoryNav.innerHTML="";
+ let visibleCount=0;
+
+ menuData.forEach((group,index)=>{
+  const matched=group.items.filter(item=>
+   (group.category+" "+item[0]+" "+item[1]).toLowerCase().includes(query)
+  );
+  if(!matched.length)return;
+  visibleCount+=matched.length;
+
+  const section=document.createElement("section");
+  section.className="menu-category";
+  section.id="cat-"+index;
+
+  const heading=document.createElement("div");
+  heading.className="category-heading";
+  const title=document.createElement("h3");
+  title.textContent=group.category;
+  const line=document.createElement("span");
+  heading.append(title,line);
+  section.appendChild(heading);
+
+  const grid=document.createElement("div");
+  grid.className="food-grid";
+
+  matched.forEach(item=>{
+   const card=document.createElement("article");
+   card.className="food-card";
+
+   const img=document.createElement("img");
+   img.src=imageBank[group.key]||imageBank.appetizer;
+   img.alt=item[0];
+   img.loading="lazy";
+   img.onerror=function(){
+    this.onerror=null;
+    this.src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=500&q=80";
+   };
+
+   const info=document.createElement("div");
+   info.className="food-info";
+   const name=document.createElement("h4");
+   name.textContent=item[0];
+   const desc=document.createElement("p");
+   desc.textContent=item[1];
+   const price=document.createElement("div");
+   price.className="food-price";
+   price.textContent="Rs. "+Number(item[2]).toLocaleString("en-PK");
+
+   info.append(name,desc,price);
+   card.append(img,info);
+   grid.appendChild(card);
+  });
+
+  section.appendChild(grid);
+  menuContainer.appendChild(section);
+
+  if(!query){
+   const link=document.createElement("a");
+   link.href="#cat-"+index;
+   link.textContent=group.category;
+   link.addEventListener("click",()=>{
+    document.querySelectorAll(".category-nav a").forEach(a=>a.classList.remove("active"));
+    link.classList.add("active");
+   });
+   categoryNav.appendChild(link);
+  }
+ });
+
+ noResults.style.display=visibleCount?"none":"block";
+}
+
+searchInput.addEventListener("input",e=>createMenu(e.target.value));
+createMenu();
+
+/* Mobile navigation */
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",()=>{
+ navLinks.classList.toggle("open");
+ menuToggle.textContent=navLinks.classList.contains("open")?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+  menuToggle.textContent="☰";
+ });
+});
+
+/* Enquiry form: opens WhatsApp with the completed message */
+const enquiryForm=document.getElementById("enquiryForm");
+const formError=document.getElementById("formError");
+
+enquiryForm.addEventListener("submit",function(event){
+ event.preventDefault();
+ formError.style.display="none";
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const message=document.getElementById("customerMessage").value.trim();
+
+ if(!name||!phone||!message){
+  formError.textContent="Please complete all required fields.";
+  formError.style.display="block";
+  return;
+ }
+
+ if(!/^[0-9+\-\s()]{7,20}$/.test(phone)){
+  formError.textContent="Please enter a valid phone number.";
+  formError.style.display="block";
+  return;
+ }
+
+ if(CAFE_WHATSAPP_NUMBER.includes("X")||!/^92\d{10}$/.test(CAFE_WHATSAPP_NUMBER)){
+  formError.textContent="The restaurant WhatsApp number has not been configured yet. Please contact the website owner.";
+  formError.style.display="block";
+  return;
+ }
+
+ const whatsappMessage=
+  "Cafe Crunch Website Enquiry\n\n"+
+  "Customer Name: "+name+"\n"+
+  "Customer Phone: "+phone+"\n"+
+  "Message: "+message;
+
+ const whatsappURL=
+  "https://wa.me/"+CAFE_WHATSAPP_NUMBER+
+  "?text="+encodeURIComponent(whatsappMessage);
+
+ const newWindow=window.open(whatsappURL,"_blank");
+
+ if(!newWindow){
+  window.location.href=whatsappURL;
+ }
+});
+
+/* Footer year and back-to-top button */
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const backTop=document.getElementById("backTop");
+window.addEventListener("scroll",()=>{
+ backTop.style.display=window.scrollY>500?"block":"none";
+});
+backTop.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
